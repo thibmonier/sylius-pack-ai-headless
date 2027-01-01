@@ -19,7 +19,8 @@ Ce paquet est un métapaquet Composer : il ne contient aucun code. Il requiert l
 
 - PHP 8.2 ou plus
 - Sylius 2.2.9 ou plus (2.3 pris en charge)
-- `symfony/ai-bundle` et `symfony/ai-platform` en `^0.14` (exigés par le copilote d'IA) : le pack ne s'installe pas à côté d'un paquet qui impose une autre version mineure de Symfony AI.
+- `symfony/ai-bundle` et `symfony/ai-platform` en `^0.15` (exigés par le copilote d'IA) : le pack ne s'installe pas à côté d'un paquet qui impose une autre version mineure de Symfony AI.
+- `SYLIUS_MCP_SERVER_API_SHOP_BASE_URI` renseignée avec l'API Shop de la boutique (par exemple `https://maboutique.example.com/api/v2/shop/`) avant d'installer ou de mettre à jour : `sylius/mcp-server-plugin` 0.4, qu'apporte le plugin MCP B2B 2.1, ne la déduit plus de la requête (voir son `UPGRADE.md`).
 
 ## Installation
 
