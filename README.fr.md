@@ -35,7 +35,7 @@ Suivre ensuite [Ce qui reste à faire à la main](#ce-qui-reste-à-faire-à-la-m
 |--------|-------|------|
 | [sylius-agentic-feeds-plugin](https://github.com/thibmonier/sylius-agentic-feeds-plugin) | `^1.0` | Flux produits (Google Merchant Center, OpenAI, Stripe) et JSON-LD des produits |
 | [sylius-ai-catalog-copilot-plugin](https://github.com/thibmonier/sylius-ai-catalog-copilot-plugin) | `^1.0` | Suggestions relues de descriptions, de méta et de traductions via Symfony AI |
-| [sylius-b2b-mcp-plugin](https://github.com/thibmonier/sylius-b2b-mcp-plugin) | `^1.2` | Outils B2B pour le serveur MCP officiel de Sylius (OAuth 2.1 avec PKCE) |
+| [sylius-b2b-mcp-plugin](https://github.com/thibmonier/sylius-b2b-mcp-plugin) | `^2.1` | Outils B2B pour le serveur MCP officiel de Sylius (OAuth 2.1 avec PKCE) |
 | [sylius-webhook-outbox-plugin](https://github.com/thibmonier/sylius-webhook-outbox-plugin) | `^1.0` | Webhooks sortants avec outbox transactionnelle, signatures, nouvelles tentatives et rejeu |
 
 Suggéré, non installé (`suggest`) :
@@ -59,7 +59,7 @@ Total pour le pack : 4 bundles, 4 imports de configuration, 4 imports de routes,
 
 ### Fait par les recettes d'autres paquets
 
-Dans un projet qui utilise Symfony Flex (Sylius-Standard en utilise), `composer require` exécute les recettes des paquets dont dépendent les plugins. Elles déclarent `Symfony\AI\AiBundle\AiBundle` (`symfony/ai-bundle`), `Symfony\AI\McpBundle\McpBundle` (`symfony/mcp-bundle`) et `Sylius\McpServerPlugin\SyliusMcpServerPlugin` (`sylius/mcp-server-plugin`), et importent `@SyliusMcpServerPlugin/config/config.yaml` et `@SyliusMcpServerPlugin/config/routes.yaml`. Ne pas les répéter : importer deux fois les routes du plugin de serveur MCP fait échouer le routeur (« Do not add the mcp loader twice »). Sans recettes Flex, les ajouter à la main, comme le décrit le README du plugin MCP. L'intégration continue vérifie que les recettes ont bien été exécutées (`bin/apply-gestures --verify-flex`).
+Dans un projet qui utilise Symfony Flex (Sylius-Standard en utilise), `composer require` exécute les recettes des paquets dont dépendent les plugins. Elles déclarent `Symfony\AI\AiBundle\AiBundle` (`symfony/ai-bundle`), `Symfony\AI\McpBundle\McpBundle` (`symfony/mcp-bundle`) et `Sylius\McpServerPlugin\SyliusMcpServerPlugin` (`sylius/mcp-server-plugin`), et importent `@SyliusMcpServerPlugin/config/config.yaml` et `@SyliusMcpServerPlugin/config/routes.yaml`. Ne pas les répéter : importer deux fois les routes du plugin de serveur MCP fait échouer le routeur (« Do not add the mcp loader twice »). Sans recettes Flex, les ajouter à la main, comme le décrit le README du plugin MCP. La recette de `symfony/mcp-bundle` écrit aussi `config/routes/mcp.yaml`, qui déclare le même chargeur `mcp` que les routes du plugin de serveur MCP : supprimer ce fichier (`rm config/routes/mcp.yaml`), sinon le routeur échoue avec la même erreur. L'intégration continue vérifie que les recettes ont bien été exécutées (`bin/apply-gestures --verify-flex`).
 
 ### Bundles
 

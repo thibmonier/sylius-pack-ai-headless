@@ -182,6 +182,17 @@ jobs:
                       rm -f config/packages/fos_rest.yaml
                   fi
 
+            - name: Drop the MCP route file of symfony/mcp-bundle when the MCP server plugin declares the loader
+              run: |
+                  # The recipe of symfony/mcp-bundle 0.13+ writes config/routes/mcp.yaml, and the routes of
+                  # sylius/mcp-server-plugin (imported by its own recipe) declare the same "mcp" loader: the router
+                  # fails with "Do not add the mcp loader twice". Same gesture as in the README.
+                  cd "$RUNNER_TEMP/project"
+                  if [ -f config/routes/mcp.yaml ] && grep -qs 'type: mcp' vendor/sylius/mcp-server-plugin/config/routes.yaml; then
+                      echo "config/routes/mcp.yaml removed: the routes of sylius/mcp-server-plugin declare the mcp loader"
+                      rm config/routes/mcp.yaml
+                  fi
+
             - name: Check what the Flex recipes of other packages did
               run: |
                   cd "$RUNNER_TEMP/project"
@@ -304,6 +315,17 @@ jobs:
                       grep -v 'FOS.RestBundle' config/bundles.php > config/bundles.php.new
                       mv config/bundles.php.new config/bundles.php
                       rm -f config/packages/fos_rest.yaml
+                  fi
+
+            - name: Drop the MCP route file of symfony/mcp-bundle when the MCP server plugin declares the loader
+              run: |
+                  # The recipe of symfony/mcp-bundle 0.13+ writes config/routes/mcp.yaml, and the routes of
+                  # sylius/mcp-server-plugin (imported by its own recipe) declare the same "mcp" loader: the router
+                  # fails with "Do not add the mcp loader twice". Same gesture as in the README.
+                  cd "$RUNNER_TEMP/project"
+                  if [ -f config/routes/mcp.yaml ] && grep -qs 'type: mcp' vendor/sylius/mcp-server-plugin/config/routes.yaml; then
+                      echo "config/routes/mcp.yaml removed: the routes of sylius/mcp-server-plugin declare the mcp loader"
+                      rm config/routes/mcp.yaml
                   fi
 
             - name: Check what the Flex recipes of other packages did
@@ -430,6 +452,17 @@ jobs:
                       grep -v 'FOS.RestBundle' config/bundles.php > config/bundles.php.new
                       mv config/bundles.php.new config/bundles.php
                       rm -f config/packages/fos_rest.yaml
+                  fi
+
+            - name: Drop the MCP route file of symfony/mcp-bundle when the MCP server plugin declares the loader
+              run: |
+                  # The recipe of symfony/mcp-bundle 0.13+ writes config/routes/mcp.yaml, and the routes of
+                  # sylius/mcp-server-plugin (imported by its own recipe) declare the same "mcp" loader: the router
+                  # fails with "Do not add the mcp loader twice". Same gesture as in the README.
+                  cd "$RUNNER_TEMP/project"
+                  if [ -f config/routes/mcp.yaml ] && grep -qs 'type: mcp' vendor/sylius/mcp-server-plugin/config/routes.yaml; then
+                      echo "config/routes/mcp.yaml removed: the routes of sylius/mcp-server-plugin declare the mcp loader"
+                      rm config/routes/mcp.yaml
                   fi
 
             - name: Check what the Flex recipes of other packages did
